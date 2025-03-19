@@ -8,4 +8,10 @@ class WeatherController < ApplicationController
     
     @weather = weather_data.merge(from_cache: from_cache)
   end
+
+  private
+
+  def generate_pseudo_zip_code(address)
+    address.hash.abs % 100000 # Ensures a positive 5-digit pseudo-zip
+  end  
 end

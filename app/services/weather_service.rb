@@ -1,5 +1,6 @@
 class WeatherService
   def self.get_weather(zip_code)
+    Rails.cache = ActiveSupport::Cache::MemoryStore.new
     Rails.cache.fetch("weather_#{zip_code}", expires_in: 30.minutes) do
       generate_weather_data
     end
