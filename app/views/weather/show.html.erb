@@ -5,3 +5,12 @@
   <%= form.text_field :address, placeholder: "Enter address", required: true %>
   <%= form.submit "Get Weather" %>
 <% end %>
+
+<% if @weather.present? %>
+  <h2>Forecast for <%= params[:address] %></h2>
+  <p><strong>Temperature:</strong> <%= @weather[:temperature] %>°C</p>
+  <p><strong>High:</strong> <%= @weather[:high] %>°C</p>
+  <p><strong>Low:</strong> <%= @weather[:low] %>°C</p>
+  <p><strong>Condition:</strong> <%= @weather[:condition] %></p>
+  <p><strong>Data Source:</strong> <%= @weather[:from_cache] ? "Cache" : "Generated" %></p>
+<% end %>
