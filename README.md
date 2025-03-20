@@ -1,24 +1,20 @@
-# README
+# Weather Forecast App
 
-This README would normally document whatever steps are necessary to get the
-application up and running.
+## Overview
+This application accepts an address, generates simulated weather data, and caches it for 30 minutes. 
 
-Things you may want to cover:
+## Features
+- Accepts an address as input
+- Generates a pseudo zip code for caching
+- Caches forecast data for 30 minutes
+- Retrieves data from cache if available
+- Displays forecast details including temperature, high, low, and condition
 
-* Ruby version
+## Setup Instructions
+1. Clone the repository
+2. Run `bundle install`
+3. Start the server with `rails server`
+4. Access the weather forecast at `/weather?address=your_address`
 
-* System dependencies
-
-* Configuration
-
-* Database creation
-
-* Database initialization
-
-* How to run the test suite
-
-* Services (job queues, cache servers, search engines, etc.)
-
-* Deployment instructions
-
-* ...
+## Testing
+Run `rspec` to execute unit tests.
